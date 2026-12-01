@@ -51,7 +51,8 @@ android {
 
         buildConfigField "String", "TERMUX_PACKAGE_VARIANT", "\"" + project.ext.packageVariant + "\"" // Used by TermuxApplication class
 
-        manifestPlaceholders.TERMUX_PACKAGE_NAME = "com.termux"
+        applicationId "com.sohirz"
+        manifestPlaceholders.TERMUX_PACKAGE_NAME = "com.sohirz"
         manifestPlaceholders.TERMUX_APP_NAME = "Sohir"
         manifestPlaceholders.TERMUX_API_APP_NAME = "Sohir:API"
         manifestPlaceholders.TERMUX_BOOT_APP_NAME = "Sohir:Boot"
