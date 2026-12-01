@@ -241,10 +241,12 @@ task patchBootstraps(dependsOn: downloadBootstraps) {
     doLast {
         def pythonScript = file("${project.rootDir}/scripts/patch_bootstrap.py").absolutePath
         def cppDir = file("${projectDir}/src/main/cpp")
-        fileTree(cppDir).matching { include 'bootstrap-*.zip' }.each { zip ->
-            logger.quiet("Patching ${zip.name}")
-            exec {
-                commandLine 'python3', pythonScript, zip.absolutePath
+        def zipList = fileTree(cppDir).matching { include 'bootstrap-*.zip' }.files.collect { it.absolutePath }
+        if (!zipList.isEmpty()) {
+            def cmd = ['python3', pythonScript] + zipList
+            logger.quiet("Patching ${zipList.size()} bootstrap zips")
+            project.exec {
+                commandLine cmd
             }
         }
     }
