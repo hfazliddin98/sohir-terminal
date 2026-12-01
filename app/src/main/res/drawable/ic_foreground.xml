@@ -4,25 +4,16 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Keep in sync with non-adaptive ic_launcher.xml -->
+    <!-- Letter S shape -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,38
-                          h6
-                          l12,16
-                          l-12,16
-                          h-6
-                          l12,-16
-                          "
+        android:fillColor="#00FF88"
+        android:pathData="M30,38 h28 v6 h-22 v8 h22 v18 h-28 v-6 h22 v-6 h-22 Z"
         />
 
+    <!-- Terminal cursor underscore _ -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M56,66
-                          h18
-                          v4
-                          h-18
-                          "
+        android:fillColor="#00FF88"
+        android:pathData="M62,72 h16 v4 h-16 Z"
         />
 
 </vector>
