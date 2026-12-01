@@ -237,8 +237,21 @@ task downloadBootstraps() {
     }
 }
 
+task patchBootstraps(dependsOn: downloadBootstraps) {
+    doLast {
+        def pythonScript = file("${project.rootDir}/scripts/patch_bootstrap.py").absolutePath
+        def cppDir = file("${projectDir}/src/main/cpp")
+        fileTree(cppDir).matching { include 'bootstrap-*.zip' }.each { zip ->
+            logger.quiet("Patching ${zip.name}")
+            exec {
+                commandLine 'python3', pythonScript, zip.absolutePath
+            }
+        }
+    }
+}
+
 afterEvaluate {
     android.applicationVariants.all { variant ->
-        variant.javaCompileProvider.get().dependsOn(downloadBootstraps)
+        variant.javaCompileProvider.get().dependsOn(patchBootstraps)
     }
 }
