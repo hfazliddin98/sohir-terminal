@@ -245,8 +245,11 @@ task patchBootstraps(dependsOn: downloadBootstraps) {
         if (!zipList.isEmpty()) {
             def cmd = ['python3', pythonScript] + zipList
             logger.quiet("Patching ${zipList.size()} bootstrap zips")
-            project.exec {
-                commandLine cmd
+            def pb = new ProcessBuilder(cmd).inheritIO()
+            def proc = pb.start()
+            def exitCode = proc.waitFor()
+            if (exitCode != 0) {
+                throw new GradleException("patch_bootstrap.py failed with code ${exitCode}")
             }
         }
     }
