@@ -19,12 +19,12 @@ jobs:
       - name: Build APK
         run: ./gradlew assembleDebug -PTERMUX_PACKAGE_VARIANT=apt-android-7
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sohir-arm64-debug
           path: app/build/outputs/apk/debug/*arm64-v8a*.apk
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sohir-universal-debug
           path: app/build/outputs/apk/debug/*universal*.apk
